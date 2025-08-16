@@ -1,0 +1,24 @@
+# CODEOWNERS for mcp-huggingfetch
+# This file defines who is responsible for code review
+
+# Global owners - will be requested for review when someone opens a pull request
+* @freefish1218
+
+# Source code
+/src/ @freefish1218
+
+# Tests
+/tests/ @freefish1218
+
+# Documentation
+*.md @freefish1218
+/docs/ @freefish1218
+
+# GitHub workflows
+/.github/ @freefish1218
+
+# Build and config files
+package.json @freefish1218
+package-lock.json @freefish1218
+.eslintrc.json @freefish1218
+jest.config.js @freefish1218
