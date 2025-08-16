@@ -3,13 +3,13 @@
 [![npm version](https://badge.fury.io/js/mcp-huggingfetch.svg)](https://www.npmjs.com/package/mcp-huggingfetch)
 [![npm downloads](https://img.shields.io/npm/dm/mcp-huggingfetch.svg)](https://www.npmjs.com/package/mcp-huggingfetch)
 
+[English](README.md) | [中文版](README_zh.md) | [日本語](README_ja.md) | [Français](README_fr.md)
+
 ⚡ Hochgeschwindigkeits-HuggingFace-Modelldownloads mit gleichzeitigem Download, Fortsetzungsunterstützung und intelligentem Wiederholen - 3-5x schneller als herkömmliche Methoden. Unterstützt Claude Desktop, Claude Code, Cursor, VS Code und andere Clients.
 
 <a href="https://glama.ai/mcp/servers/@freefish1218/mcp-huggingfetch">
   <img width="380" height="200" src="https://glama.ai/mcp/servers/@freefish1218/mcp-huggingfetch/badge" alt="HuggingFetch MCP server" />
 </a>
-
-[English](README.md) | [中文版](README_zh.md) | [日本語](README_ja.md) | [Français](README_fr.md)
 
 ## 📋 Schnelle Einrichtung
 
