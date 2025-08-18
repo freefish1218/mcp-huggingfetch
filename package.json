@@ -89,5 +89,94 @@
       "src/**/*.js",
       "!src/**/*.test.js"
     ]
+  },
+  "contributes": {
+    "tools": [
+      {
+        "name": "download_huggingface_model",
+        "description": "⚡ 高速下载 HuggingFace 模型到本地 - 支持并发下载、断点续传、智能重试，比传统方式快3-5倍。可指定文件、分支、筛选模式等高级选项。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "repo_id": {
+              "type": "string",
+              "description": "HuggingFace 仓库 ID，格式：用户名/模型名",
+              "examples": ["2Noise/ChatTTS", "microsoft/DialoGPT-medium", "openai/whisper-large-v3", "meta-llama/Meta-Llama-3.1-8B"]
+            },
+            "download_dir": {
+              "type": "string",
+              "description": "下载保存目录（支持相对/绝对路径），默认：~/Downloads/huggingface_models"
+            },
+            "files": {
+              "type": "array",
+              "description": "指定下载的具体文件列表（精确匹配文件路径）",
+              "items": { "type": "string" },
+              "examples": [["config.json", "model.safetensors"]]
+            },
+            "revision": {
+              "type": "string",
+              "description": "Git 分支、标签或 commit hash，默认：main",
+              "default": "main"
+            },
+            "allow_patterns": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" } }
+              ],
+              "description": "允许下载的文件模式（glob 语法），支持单个或多个模式",
+              "examples": ["*.json", ["*.safetensors", "*.bin"], "**/model-*.safetensors"]
+            },
+            "ignore_patterns": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" } }
+              ],
+              "description": "忽略的文件模式（glob 语法），支持单个或多个模式",
+              "examples": ["*.h5", ["*.msgpack", "*.ckpt"], "vocab.json"]
+            },
+            "force_redownload": {
+              "type": "boolean",
+              "description": "强制重新下载（忽略本地缓存）",
+              "default": false
+            }
+          },
+          "required": ["repo_id"]
+        }
+      },
+      {
+        "name": "list_huggingface_files",
+        "description": "列出 HuggingFace 仓库中的所有文件，包括文件路径、大小、类型等详细信息",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "repo_id": {
+              "type": "string",
+              "description": "HuggingFace 仓库 ID，格式：用户名/模型名",
+              "examples": ["2Noise/ChatTTS", "microsoft/DialoGPT-medium", "openai/whisper-large-v3"]
+            },
+            "revision": {
+              "type": "string",
+              "description": "Git 分支或标签，默认为 main",
+              "default": "main"
+            },
+            "path": {
+              "type": "string",
+              "description": "仓库内的子路径（可选，用于浏览特定目录）"
+            },
+            "pattern": {
+              "type": "string",
+              "description": "文件名过滤模式（glob 模式），例如: *.safetensors, *.json"
+            },
+            "sort_by": {
+              "type": "string",
+              "description": "排序方式: size（按大小）, name（按名称）, type（按类型）",
+              "enum": ["size", "name", "type"],
+              "default": "name"
+            }
+          },
+          "required": ["repo_id"]
+        }
+      }
+    ]
   }
 }
