@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/freefish1218-mcp-huggingfetch-badge.png)](https://mseep.ai/app/freefish1218-mcp-huggingfetch)
+
 # MCP HuggingFace Fast Download Tool
 
 [![npm version](https://badge.fury.io/js/mcp-huggingfetch.svg)](https://www.npmjs.com/package/mcp-huggingfetch)
